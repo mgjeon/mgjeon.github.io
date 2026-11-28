@@ -1,5 +1,6 @@
 ---
 title: "Mingyu Jeon's Blog"
+description: "Mingyu Jeon's blog on solar physics, space weather, and machine learning."
 listing:
   contents: posts
   sort: "date desc"

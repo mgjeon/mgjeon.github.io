@@ -1,5 +1,6 @@
 ---
 title: "Spherical Astronomy"
+description: "Introduces the celestial sphere, diurnal and annual motion, solar and sidereal time, and horizontal and equatorial coordinate conversion."
 author: "Mingyu Jeon"
 date: "2023-10-22"
 categories: [astronomy, english]
