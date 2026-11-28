@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.31">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,10 +11,16 @@
 
 <title>Solar Eruptions &amp; Magnetic Fields – Mingyu Jeon</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -26,7 +32,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -54,14 +59,15 @@ div.csl-indent {
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-dfb324f25d9b1687192fa8be62ac8f9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -127,7 +133,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -144,21 +150,31 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Solar Eruptions &amp; Magnetic Fields – Mingyu Jeon">
+<meta property="og:description" content="Mingyu Jeon’s blog on solar physics, space weather, and machine learning.">
+<meta property="og:image" content="https://mgjeon.github.io/posts/solar_eruptions_magnetic_fields/images/heliophysics_2024_decadal_whitepapers_1.png">
+<meta property="og:site_name" content="Mingyu Jeon">
+<meta property="og:image:height" content="1105">
+<meta property="og:image:width" content="1786">
+<meta name="twitter:title" content="Solar Eruptions &amp; Magnetic Fields – Mingyu Jeon">
+<meta name="twitter:description" content="Mingyu Jeon’s blog on solar physics, space weather, and machine learning.">
+<meta name="twitter:image" content="https://mgjeon.github.io/posts/solar_eruptions_magnetic_fields/images/heliophysics_2024_decadal_whitepapers_1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mgjeon.github.io/posts/solar_eruptions_magnetic_fields/">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Mingyu Jeon</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -176,6 +192,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -216,7 +233,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -290,7 +307,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -1769,165 +1786,165 @@ Q = \frac{N_{12}^2}{|\Delta_{12}|} = \frac{N_{21}^2}{|\Delta_{21}|}
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-alielden2023" class="csl-entry" role="listitem">
-Alielden et al. 2023. <span>“ARTop: An Open-Source Tool for Measuring Active Region Topology at the Solar Photosphere.”</span> <a href="https://doi.org/10.1093/rasti/rzad029">https://doi.org/10.1093/rasti/rzad029</a>.
+Alielden et al. 2023. <em>ARTop: An Open-Source Tool for Measuring Active Region Topology at the Solar Photosphere</em>. <a href="https://doi.org/10.1093/rasti/rzad029">https://doi.org/10.1093/rasti/rzad029</a>.
 </div>
 <div id="ref-berger1984" class="csl-entry" role="listitem">
-Berger. 1984. <span>“Rigorous New Limits on Magnetic Helicity Dissipation in the Solar Corona.”</span> <a href="https://doi.org/10.1080/03091928408210078">https://doi.org/10.1080/03091928408210078</a>.
+Berger. 1984. <em>Rigorous New Limits on Magnetic Helicity Dissipation in the Solar Corona</em>. <a href="https://doi.org/10.1080/03091928408210078">https://doi.org/10.1080/03091928408210078</a>.
 </div>
 <div id="ref-berger2003" class="csl-entry" role="listitem">
-———. 2003. <span>“Topological Quantities in Magnetohydrodynamics.”</span> In <em>Advances in Nonlinear Dynamos</em>. <a href="https://doi.org/10.1201/9780203493137">https://doi.org/10.1201/9780203493137</a>.
+Berger. 2003. <span>“Topological Quantities in Magnetohydrodynamics.”</span> In <em>Advances in Nonlinear Dynamos</em>. <a href="https://doi.org/10.1201/9780203493137">https://doi.org/10.1201/9780203493137</a>.
 </div>
 <div id="ref-berger2006" class="csl-entry" role="listitem">
-Berger et al. 2006. <span>“The Writhe of Open and Closed Curves.”</span> <a href="https://doi.org/10.1088/0305-4470/39/26/005">https://doi.org/10.1088/0305-4470/39/26/005</a>.
+Berger et al. 2006. <em>The Writhe of Open and Closed Curves</em>. <a href="https://doi.org/10.1088/0305-4470/39/26/005">https://doi.org/10.1088/0305-4470/39/26/005</a>.
 </div>
 <div id="ref-bobra2015" class="csl-entry" role="listitem">
-Bobra et al. 2015. <span>“SOLAR FLARE PREDICTION USING SDO/HMI VECTOR MAGNETIC FIELD DATA WITH a MACHINE-LEARNING ALGORITHM.”</span> <a href="https://doi.org/10.1088/0004-637X/798/2/135">https://doi.org/10.1088/0004-637X/798/2/135</a>.
+Bobra et al. 2015. <em>SOLAR FLARE PREDICTION USING SDO/HMI VECTOR MAGNETIC FIELD DATA WITH a MACHINE-LEARNING ALGORITHM</em>. <a href="https://doi.org/10.1088/0004-637X/798/2/135">https://doi.org/10.1088/0004-637X/798/2/135</a>.
 </div>
 <div id="ref-caspi2023" class="csl-entry" role="listitem">
-Caspi et al. 2023. <span>“Magnetic Energy Powers the Corona: How We Can Understand Its 3D Storage &amp; Release.”</span> <a href="https://doi.org/10.3847/25c2cfeb.1dbfea1f">https://doi.org/10.3847/25c2cfeb.1dbfea1f</a>.
+Caspi et al. 2023. <em>Magnetic Energy Powers the Corona: How We Can Understand Its 3D Storage &amp; Release</em>. <a href="https://doi.org/10.3847/25c2cfeb.1dbfea1f">https://doi.org/10.3847/25c2cfeb.1dbfea1f</a>.
 </div>
 <div id="ref-chae2001" class="csl-entry" role="listitem">
-Chae. 2001. <span>“Observational Determination of the Rate of Magnetic Helicity Transport Through the Solar Surface via the Horizontal Motion of Field Line Footpoints.”</span> <a href="https://doi.org/10.1086/324173">https://doi.org/10.1086/324173</a>.
+Chae. 2001. <em>Observational Determination of the Rate of Magnetic Helicity Transport Through the Solar Surface via the Horizontal Motion of Field Line Footpoints</em>. <a href="https://doi.org/10.1086/324173">https://doi.org/10.1086/324173</a>.
 </div>
 <div id="ref-chen2014" class="csl-entry" role="listitem">
-Chen et al. 2014. <span>“DIRECT OBSERVATIONS OF TETHER-CUTTING RECONNECTION DURING a MAJOR SOLAR EVENT FROM 2014 FEBRUARY 24 TO 25.”</span> <a href="https://doi.org/10.1088/2041-8205/797/2/L15">https://doi.org/10.1088/2041-8205/797/2/L15</a>.
+Chen et al. 2014. <em>DIRECT OBSERVATIONS OF TETHER-CUTTING RECONNECTION DURING a MAJOR SOLAR EVENT FROM 2014 FEBRUARY 24 TO 25</em>. <a href="https://doi.org/10.1088/2041-8205/797/2/L15">https://doi.org/10.1088/2041-8205/797/2/L15</a>.
 </div>
 <div id="ref-cheng2023" class="csl-entry" role="listitem">
-Cheng et al. 2023. <span>“Ultra-High-Resolution Observations of Persistent Null-Point Reconnection in the Solar Corona.”</span> <a href="https://doi.org/10.1038/s41467-023-37888-w">https://doi.org/10.1038/s41467-023-37888-w</a>.
+Cheng et al. 2023. <em>Ultra-High-Resolution Observations of Persistent Null-Point Reconnection in the Solar Corona</em>. <a href="https://doi.org/10.1038/s41467-023-37888-w">https://doi.org/10.1038/s41467-023-37888-w</a>.
 </div>
 <div id="ref-demoulin1996" class="csl-entry" role="listitem">
-Démoulin et al. 1996. <span>“Quasi-Separatrix Layers in Solar Flares. I. Method.”</span> <a href="https://ui.adsabs.harvard.edu/abs/1996A%26A...308..643D">https://ui.adsabs.harvard.edu/abs/1996A%26A...308..643D</a>.
+Démoulin et al. 1996. <em>Quasi-Separatrix Layers in Solar Flares. I. Method.</em> <a href="https://ui.adsabs.harvard.edu/abs/1996A%26A...308..643D">https://ui.adsabs.harvard.edu/abs/1996A%26A...308..643D</a>.
 </div>
 <div id="ref-derosa2009" class="csl-entry" role="listitem">
-DeRosa et al. 2009. <span>“A CRITICAL ASSESSMENT OF NONLINEAR FORCE-FREE FIELD MODELING OF THE SOLAR CORONA FOR ACTIVE REGION 10953.”</span> <a href="https://doi.org/10.1088/0004-637X/696/2/1780">https://doi.org/10.1088/0004-637X/696/2/1780</a>.
+DeRosa et al. 2009. <em>A CRITICAL ASSESSMENT OF NONLINEAR FORCE-FREE FIELD MODELING OF THE SOLAR CORONA FOR ACTIVE REGION 10953</em>. <a href="https://doi.org/10.1088/0004-637X/696/2/1780">https://doi.org/10.1088/0004-637X/696/2/1780</a>.
 </div>
 <div id="ref-devore2000" class="csl-entry" role="listitem">
-DeVore. 2000. <span>“Magnetic Helicity Generation by Solar Differential Rotation.”</span> <a href="https://doi.org/10.1086/309274">https://doi.org/10.1086/309274</a>.
+DeVore. 2000. <em>Magnetic Helicity Generation by Solar Differential Rotation</em>. <a href="https://doi.org/10.1086/309274">https://doi.org/10.1086/309274</a>.
 </div>
 <div id="ref-duan2019" class="csl-entry" role="listitem">
-Duan et al. 2019. <span>“A Study of Pre-Flare Solar Coronal Magnetic Fields: Magnetic Flux Ropes.”</span> <a href="https://doi.org/10.3847/1538-4357/ab3e33">https://doi.org/10.3847/1538-4357/ab3e33</a>.
+Duan et al. 2019. <em>A Study of Pre-Flare Solar Coronal Magnetic Fields: Magnetic Flux Ropes</em>. <a href="https://doi.org/10.3847/1538-4357/ab3e33">https://doi.org/10.3847/1538-4357/ab3e33</a>.
 </div>
 <div id="ref-finn1985" class="csl-entry" role="listitem">
-Finn et al. 1985. <span>“Magnetic Helicity: What Is It and What Is It Good For?”</span> <a href="https://www.researchgate.net/publication/261319440_Magnetic_Helicity_What_Is_It_and_What_Is_It_Good_For">https://www.researchgate.net/publication/261319440_Magnetic_Helicity_What_Is_It_and_What_Is_It_Good_For</a>.
+Finn et al. 1985. <em>Magnetic Helicity: What Is It and What Is It Good for?</em> <a href="https://www.researchgate.net/publication/261319440_Magnetic_Helicity_What_Is_It_and_What_Is_It_Good_For">https://www.researchgate.net/publication/261319440_Magnetic_Helicity_What_Is_It_and_What_Is_It_Good_For</a>.
 </div>
 <div id="ref-fisher2020" class="csl-entry" role="listitem">
-Fisher et al. 2020. <span>“The PDFI_SS Electric Field Inversion Software.”</span> <a href="https://doi.org/10.3847/1538-4365/ab8303">https://doi.org/10.3847/1538-4365/ab8303</a>.
+Fisher et al. 2020. <em>The PDFI_SS Electric Field Inversion Software</em>. <a href="https://doi.org/10.3847/1538-4365/ab8303">https://doi.org/10.3847/1538-4365/ab8303</a>.
 </div>
 <div id="ref-gary2001" class="csl-entry" role="listitem">
-Gary. 2001. <span>“Plasma Beta Above a Solar Active Region: Rethinking the Paradigm.”</span> <a href="https://doi.org/10.1023/A:1012722021820">https://doi.org/10.1023/A:1012722021820</a>.
+Gary. 2001. <em>Plasma Beta Above a Solar Active Region: Rethinking the Paradigm</em>. <a href="https://doi.org/10.1023/A:1012722021820">https://doi.org/10.1023/A:1012722021820</a>.
 </div>
 <div id="ref-georgoulis2012" class="csl-entry" role="listitem">
-Georgoulis et al. 2012. <span>“MAGNETIC ENERGY AND HELICITY BUDGETS IN THE ACTIVE-REGION SOLAR CORONA. II. NONLINEAR FORCE-FREE APPROXIMATION.”</span> <a href="https://doi.org/10.1088/0004-637X/759/1/1">https://doi.org/10.1088/0004-637X/759/1/1</a>.
+Georgoulis et al. 2012. <em>MAGNETIC ENERGY AND HELICITY BUDGETS IN THE ACTIVE-REGION SOLAR CORONA. II. NONLINEAR FORCE-FREE APPROXIMATION</em>. <a href="https://doi.org/10.1088/0004-637X/759/1/1">https://doi.org/10.1088/0004-637X/759/1/1</a>.
 </div>
 <div id="ref-green2018" class="csl-entry" role="listitem">
-Green et al. 2018. <span>“The Origin, Early Evolution and Predictability of Solar Eruptions.”</span> <a href="https://doi.org/10.1007/s11214-017-0462-5">https://doi.org/10.1007/s11214-017-0462-5</a>.
+Green et al. 2018. <em>The Origin, Early Evolution and Predictability of Solar Eruptions</em>. <a href="https://doi.org/10.1007/s11214-017-0462-5">https://doi.org/10.1007/s11214-017-0462-5</a>.
 </div>
 <div id="ref-guo2017a" class="csl-entry" role="listitem">
-Guo et al. 2017a. <span>“Magnetic Helicity Estimations in Models and Observations of the Solar Magnetic Field. III. Twist Number Method.”</span> <a href="https://doi.org/10.3847/1538-4357/aa6aa8">https://doi.org/10.3847/1538-4357/aa6aa8</a>.
+Guo et al. 2017a. <em>Magnetic Helicity Estimations in Models and Observations of the Solar Magnetic Field. III. Twist Number Method</em>. <a href="https://doi.org/10.3847/1538-4357/aa6aa8">https://doi.org/10.3847/1538-4357/aa6aa8</a>.
 </div>
 <div id="ref-guo2017b" class="csl-entry" role="listitem">
-———. 2017b. <span>“Origin and Structures of Solar Eruptions II: Magnetic Modeling.”</span> <a href="https://doi.org/10.1007/s11430-017-9081-x">https://doi.org/10.1007/s11430-017-9081-x</a>.
+Guo et al. 2017b. <em>Origin and Structures of Solar Eruptions II: Magnetic Modeling</em>. <a href="https://doi.org/10.1007/s11430-017-9081-x">https://doi.org/10.1007/s11430-017-9081-x</a>.
 </div>
 <div id="ref-ishiguro2017" class="csl-entry" role="listitem">
-Ishiguro et al. 2017. <span>“Double Arc Instability in the Solar Corona.”</span> <a href="https://doi.org/10.3847/1538-4357/aa799b">https://doi.org/10.3847/1538-4357/aa799b</a>.
+Ishiguro et al. 2017. <em>Double Arc Instability in the Solar Corona</em>. <a href="https://doi.org/10.3847/1538-4357/aa799b">https://doi.org/10.3847/1538-4357/aa799b</a>.
 </div>
 <div id="ref-jiang2017" class="csl-entry" role="listitem">
-Jiang et al. 2017. <span>“A Magnetic Bald-Patch Flare in Solar Active Region 11117.”</span> <a href="https://doi.org/10.1088/1674–4527/17/9/93">https://doi.org/10.1088/1674–4527/17/9/93</a>.
+Jiang et al. 2017. <em>A Magnetic Bald-Patch Flare in Solar Active Region 11117</em>. <a href="https://doi.org/10.1088/1674–4527/17/9/93">https://doi.org/10.1088/1674–4527/17/9/93</a>.
 </div>
 <div id="ref-jing2018" class="csl-entry" role="listitem">
-Jing et al. 2018. <span>“Statistical Analysis of Torus and Kink Instabilities in Solar Eruptions.”</span> <a href="https://doi.org/10.3847/1538-4357/aad6e4">https://doi.org/10.3847/1538-4357/aad6e4</a>.
+Jing et al. 2018. <em>Statistical Analysis of Torus and Kink Instabilities in Solar Eruptions</em>. <a href="https://doi.org/10.3847/1538-4357/aad6e4">https://doi.org/10.3847/1538-4357/aad6e4</a>.
 </div>
 <div id="ref-kliem2006" class="csl-entry" role="listitem">
-Kliem et al. 2006. <span>“Torus Instability.”</span> <a href="https://doi.org/10.1103/PhysRevLett.96.255002">https://doi.org/10.1103/PhysRevLett.96.255002</a>.
+Kliem et al. 2006. <em>Torus Instability</em>. <a href="https://doi.org/10.1103/PhysRevLett.96.255002">https://doi.org/10.1103/PhysRevLett.96.255002</a>.
 </div>
 <div id="ref-kusano2020" class="csl-entry" role="listitem">
-Kusano et al. 2020. <span>“A Physics-Based Method That Can Predict Imminent Large Solar Flares.”</span> <a href="https://doi.org/10.1126/science.aaz251">https://doi.org/10.1126/science.aaz251</a>.
+Kusano et al. 2020. <em>A Physics-Based Method That Can Predict Imminent Large Solar Flares</em>. <a href="https://doi.org/10.1126/science.aaz251">https://doi.org/10.1126/science.aaz251</a>.
 </div>
 <div id="ref-liu2016" class="csl-entry" role="listitem">
-Liu et al. 2016. <span>“STRUCTURE, STABILITY, AND EVOLUTION OF MAGNETIC FLUX ROPES FROM THE PERSPECTIVE OF MAGNETIC TWIST.”</span> <a href="https://doi.org/10.3847/0004-637X/818/2/148">https://doi.org/10.3847/0004-637X/818/2/148</a>.
+Liu et al. 2016. <em>STRUCTURE, STABILITY, AND EVOLUTION OF MAGNETIC FLUX ROPES FROM THE PERSPECTIVE OF MAGNETIC TWIST</em>. <a href="https://doi.org/10.3847/0004-637X/818/2/148">https://doi.org/10.3847/0004-637X/818/2/148</a>.
 </div>
 <div id="ref-liu2023" class="csl-entry" role="listitem">
-———. 2023. <span>“Changes of Magnetic Energy and Helicity in Solar Active Regions from Major Flares.”</span> <a href="https://doi.org/10.3847/1538-4357/aca3a6">https://doi.org/10.3847/1538-4357/aca3a6</a>.
+Liu et al. 2023. <em>Changes of Magnetic Energy and Helicity in Solar Active Regions from Major Flares</em>. <a href="https://doi.org/10.3847/1538-4357/aca3a6">https://doi.org/10.3847/1538-4357/aca3a6</a>.
 </div>
 <div id="ref-longcope2005" class="csl-entry" role="listitem">
-Longcope. 2005. <span>“Topological Methods for the Analysis of Solar Magnetic Fields.”</span> <a href="https://doi.org/10.12942/lrsp-2005-7">https://doi.org/10.12942/lrsp-2005-7</a>.
+Longcope. 2005. <em>Topological Methods for the Analysis of Solar Magnetic Fields</em>. <a href="https://doi.org/10.12942/lrsp-2005-7">https://doi.org/10.12942/lrsp-2005-7</a>.
 </div>
 <div id="ref-longcope2008" class="csl-entry" role="listitem">
-Longcope et al. 2008. <span>“Defining and Calculating Self-Helicity in Coronal Magnetic Fields.”</span> <a href="https://doi.org/10.1086/524011">https://doi.org/10.1086/524011</a>.
+Longcope et al. 2008. <em>Defining and Calculating Self-Helicity in Coronal Magnetic Fields</em>. <a href="https://doi.org/10.1086/524011">https://doi.org/10.1086/524011</a>.
 </div>
 <div id="ref-mason2019" class="csl-entry" role="listitem">
-Mason et al. 2019. <span>“Observations of Solar Coronal Rain in Null Point Topologies.”</span> <a href="https://doi.org/10.3847/2041-8213/ab0c5d">https://doi.org/10.3847/2041-8213/ab0c5d</a>.
+Mason et al. 2019. <em>Observations of Solar Coronal Rain in Null Point Topologies</em>. <a href="https://doi.org/10.3847/2041-8213/ab0c5d">https://doi.org/10.3847/2041-8213/ab0c5d</a>.
 </div>
 <div id="ref-mastrano2018" class="csl-entry" role="listitem">
-Mastrano et al. 2018. <span>“A Check on the Validity of Magnetic Field Reconstructions.”</span> <a href="https://doi.org/10.1007/s11207-018-1351-0">https://doi.org/10.1007/s11207-018-1351-0</a>.
+Mastrano et al. 2018. <em>A Check on the Validity of Magnetic Field Reconstructions</em>. <a href="https://doi.org/10.1007/s11207-018-1351-0">https://doi.org/10.1007/s11207-018-1351-0</a>.
 </div>
 <div id="ref-moore2001" class="csl-entry" role="listitem">
-Moore et al. 2001. <span>“ONSET OF THE MAGNETIC EXPLOSION IN SOLAR FLARES AND CORONAL MASS EJECTIONS.”</span> <a href="https://doi.org/10.1086/320559">https://doi.org/10.1086/320559</a>.
+Moore et al. 2001. <em>ONSET OF THE MAGNETIC EXPLOSION IN SOLAR FLARES AND CORONAL MASS EJECTIONS</em>. <a href="https://doi.org/10.1086/320559">https://doi.org/10.1086/320559</a>.
 </div>
 <div id="ref-muhamad2018" class="csl-entry" role="listitem">
-Muhamad et al. 2018. <span>“A Study of Magnetic Field Characteristics of the Flaring Active Region Based on Nonlinear Force-Free Field Extrapolation.”</span> <a href="https://doi.org/10.3847/1538-4357/aad181">https://doi.org/10.3847/1538-4357/aad181</a>.
+Muhamad et al. 2018. <em>A Study of Magnetic Field Characteristics of the Flaring Active Region Based on Nonlinear Force-Free Field Extrapolation</em>. <a href="https://doi.org/10.3847/1538-4357/aad181">https://doi.org/10.3847/1538-4357/aad181</a>.
 </div>
 <div id="ref-myers2015" class="csl-entry" role="listitem">
-Myers et al. 2015. <span>“A Dynamic Magnetic Tension Force as the Cause of Failed Solar Eruptions.”</span> <a href="https://doi.org/10.1038/nature16188">https://doi.org/10.1038/nature16188</a>.
+Myers et al. 2015. <em>A Dynamic Magnetic Tension Force as the Cause of Failed Solar Eruptions</em>. <a href="https://doi.org/10.1038/nature16188">https://doi.org/10.1038/nature16188</a>.
 </div>
 <div id="ref-pariat2020" class="csl-entry" role="listitem">
 Pariat. 2020. <span>“Using Magnetic Helicity, Topology, and Geometry to Investigate Complex Magnetic Fields.”</span> In <em>Topics in Magnetohydrodynamic Topology, Reconnection and Stability Theory</em>. <a href="https://doi.org/10.1007/978-3-030-16343-3">https://doi.org/10.1007/978-3-030-16343-3</a>.
 </div>
 <div id="ref-pariat2012" class="csl-entry" role="listitem">
-Pariat et al. 2012. <span>“Estimation of the Squashing Degree Within a Three-Dimensional Domain.”</span> <a href="https://doi.org/10.1051/0004-6361/201118515">https://doi.org/10.1051/0004-6361/201118515</a>.
+Pariat et al. 2012. <em>Estimation of the Squashing Degree Within a Three-Dimensional Domain</em>. <a href="https://doi.org/10.1051/0004-6361/201118515">https://doi.org/10.1051/0004-6361/201118515</a>.
 </div>
 <div id="ref-pariat2017" class="csl-entry" role="listitem">
-———. 2017. <span>“Relative Magnetic Helicity as a Diagnostic of Solar Eruptivity.”</span> <a href="https://doi.org/10.1051/0004-6361/201630043">https://doi.org/10.1051/0004-6361/201630043</a>.
+Pariat et al. 2017. <em>Relative Magnetic Helicity as a Diagnostic of Solar Eruptivity</em>. <a href="https://doi.org/10.1051/0004-6361/201630043">https://doi.org/10.1051/0004-6361/201630043</a>.
 </div>
 <div id="ref-sakurai1982" class="csl-entry" role="listitem">
-Sakurai. 1982. <span>“Green’s Function Methods for Potential Magnetic Fields.”</span> <a href="https://doi.org/10.1007/BF00170988">https://doi.org/10.1007/BF00170988</a>.
+Sakurai. 1982. <em>Green’s Function Methods for Potential Magnetic Fields</em>. <a href="https://doi.org/10.1007/BF00170988">https://doi.org/10.1007/BF00170988</a>.
 </div>
 <div id="ref-schuck2006" class="csl-entry" role="listitem">
-Schuck. 2006. <span>“Tracking Magnetic Footpoints with the Magnetic Induction Equation.”</span> <a href="https://doi.org/10.1086/505015">https://doi.org/10.1086/505015</a>.
+Schuck. 2006. <em>Tracking Magnetic Footpoints with the Magnetic Induction Equation</em>. <a href="https://doi.org/10.1086/505015">https://doi.org/10.1086/505015</a>.
 </div>
 <div id="ref-schuck2008" class="csl-entry" role="listitem">
-———. 2008. <span>“Tracking Vector Magnetograms with the Magnetic Induction Equation.”</span> <a href="https://doi.org/10.1086/589434">https://doi.org/10.1086/589434</a>.
+Schuck. 2008. <em>Tracking Vector Magnetograms with the Magnetic Induction Equation</em>. <a href="https://doi.org/10.1086/589434">https://doi.org/10.1086/589434</a>.
 </div>
 <div id="ref-thalmann2019" class="csl-entry" role="listitem">
-Thalmann et al. 2019. <span>“On the Reliability of Magnetic Energy and Helicity Computations Based on Nonlinear Force-Free Coronal Magnetic Field Models.”</span> <a href="https://doi.org/10.3847/2041-8213/ab2e73">https://doi.org/10.3847/2041-8213/ab2e73</a>.
+Thalmann et al. 2019. <em>On the Reliability of Magnetic Energy and Helicity Computations Based on Nonlinear Force-Free Coronal Magnetic Field Models</em>. <a href="https://doi.org/10.3847/2041-8213/ab2e73">https://doi.org/10.3847/2041-8213/ab2e73</a>.
 </div>
 <div id="ref-titov1999" class="csl-entry" role="listitem">
-Titov et al. 1999. <span>“Basic Topology of Twisted Magnetic Configurations in Solar Flares.”</span> <a href="https://ui.adsabs.harvard.edu/abs/1999A%26A...351..707T">https://ui.adsabs.harvard.edu/abs/1999A%26A...351..707T</a>.
+Titov et al. 1999. <em>Basic Topology of Twisted Magnetic Configurations in Solar Flares</em>. <a href="https://ui.adsabs.harvard.edu/abs/1999A%26A...351..707T">https://ui.adsabs.harvard.edu/abs/1999A%26A...351..707T</a>.
 </div>
 <div id="ref-tziotziou2012" class="csl-entry" role="listitem">
-Tziotziou et al. 2012. <span>“THE MAGNETIC ENERGY–HELICITY DIAGRAM OF SOLAR ACTIVE REGIONS.”</span> <a href="https://doi.org/10.1088/2041-8205/759/1/L4">https://doi.org/10.1088/2041-8205/759/1/L4</a>.
+Tziotziou et al. 2012. <em>THE MAGNETIC ENERGY–HELICITY DIAGRAM OF SOLAR ACTIVE REGIONS</em>. <a href="https://doi.org/10.1088/2041-8205/759/1/L4">https://doi.org/10.1088/2041-8205/759/1/L4</a>.
 </div>
 <div id="ref-tziotziou2014" class="csl-entry" role="listitem">
-———. 2014. <span>“Validation of the Magnetic Energy Vs. Helicity Scaling in Solar Magnetic Structures.”</span> <a href="https://doi.org/10.1051/0004-6361/201424864">https://doi.org/10.1051/0004-6361/201424864</a>.
+Tziotziou et al. 2014. <em>Validation of the Magnetic Energy Vs. Helicity Scaling in Solar Magnetic Structures</em>. <a href="https://doi.org/10.1051/0004-6361/201424864">https://doi.org/10.1051/0004-6361/201424864</a>.
 </div>
 <div id="ref-valori2013" class="csl-entry" role="listitem">
-Valori et al. 2013. <span>“Accuracy of Magnetic Energy Computations.”</span> <a href="https://doi.org/10.1051/0004-6361/201220982">https://doi.org/10.1051/0004-6361/201220982</a>.
+Valori et al. 2013. <em>Accuracy of Magnetic Energy Computations</em>. <a href="https://doi.org/10.1051/0004-6361/201220982">https://doi.org/10.1051/0004-6361/201220982</a>.
 </div>
 <div id="ref-valori2016" class="csl-entry" role="listitem">
-———. 2016. <span>“Magnetic Helicity Estimations in Models and Observations of the Solar Magnetic Field. Part i: Finite Volume Methods.”</span> <a href="https://doi.org/10.1007/s11214-016-0299-3">https://doi.org/10.1007/s11214-016-0299-3</a>.
+Valori et al. 2016. <em>Magnetic Helicity Estimations in Models and Observations of the Solar Magnetic Field. Part i: Finite Volume Methods</em>. <a href="https://doi.org/10.1007/s11214-016-0299-3">https://doi.org/10.1007/s11214-016-0299-3</a>.
 </div>
 <div id="ref-wang2023" class="csl-entry" role="listitem">
-Wang et al. 2023. <span>“A Comparative Study of Data-Driven MHD Simulations of Solar Coronal Evolution with Photospheric Flows Derived from Two Different Approaches.”</span> <a href="https://doi.org/10.3389/fspas.2023.1157304">https://doi.org/10.3389/fspas.2023.1157304</a>.
+Wang et al. 2023. <em>A Comparative Study of Data-Driven MHD Simulations of Solar Coronal Evolution with Photospheric Flows Derived from Two Different Approaches</em>. <a href="https://doi.org/10.3389/fspas.2023.1157304">https://doi.org/10.3389/fspas.2023.1157304</a>.
 </div>
 <div id="ref-wiegelmann2006" class="csl-entry" role="listitem">
-Wiegelmann et al. 2006. <span>“PREPROCESSING OF VECTOR MAGNETOGRAPH DATA FOR a NONLINEAR FORCE-FREE MAGNETIC FIELD RECONSTRUCTION.”</span> <a href="https://doi.org/10.1007/s11207-006-2092-z">https://doi.org/10.1007/s11207-006-2092-z</a>.
+Wiegelmann et al. 2006. <em>PREPROCESSING OF VECTOR MAGNETOGRAPH DATA FOR a NONLINEAR FORCE-FREE MAGNETIC FIELD RECONSTRUCTION</em>. <a href="https://doi.org/10.1007/s11207-006-2092-z">https://doi.org/10.1007/s11207-006-2092-z</a>.
 </div>
 <div id="ref-wiegelmann2010" class="csl-entry" role="listitem">
-———. 2010. <span>“How to Deal with Measurement Errors and Lacking Data in Nonlinear Force-Free Coronal Magnetic Field Modelling? (Research Note).”</span> <a href="https://doi.org/10.1051/0004-6361/201014391">https://doi.org/10.1051/0004-6361/201014391</a>.
+Wiegelmann et al. 2010. <em>How to Deal with Measurement Errors and Lacking Data in Nonlinear Force-Free Coronal Magnetic Field Modelling? (Research Note)</em>. <a href="https://doi.org/10.1051/0004-6361/201014391">https://doi.org/10.1051/0004-6361/201014391</a>.
 </div>
 <div id="ref-wiegelmann2017" class="csl-entry" role="listitem">
-———. 2017. <span>“Coronal Magnetic Field Models.”</span> <a href="https://doi.org/10.1007/s11214-015-0178-3">https://doi.org/10.1007/s11214-015-0178-3</a>.
+Wiegelmann et al. 2017. <em>Coronal Magnetic Field Models</em>. <a href="https://doi.org/10.1007/s11214-015-0178-3">https://doi.org/10.1007/s11214-015-0178-3</a>.
 </div>
 <div id="ref-yang2020" class="csl-entry" role="listitem">
-Yang et al. 2020. <span>“Imaging and Spectral Study on the Null Point of a Fan-Spine Structure During a Solar Flare.”</span> <a href="https://doi.org/10.3847/1538-4357/ab9ac7">https://doi.org/10.3847/1538-4357/ab9ac7</a>.
+Yang et al. 2020. <em>Imaging and Spectral Study on the Null Point of a Fan-Spine Structure During a Solar Flare</em>. <a href="https://doi.org/10.3847/1538-4357/ab9ac7">https://doi.org/10.3847/1538-4357/ab9ac7</a>.
 </div>
 <div id="ref-zhang2022" class="csl-entry" role="listitem">
-Zhang et al. 2022. <span>“FastQSL: A Fast Computation Method for Quasi-Separatrix Layers.”</span> <a href="https://doi.org/10.3847/1538-4357/ac8d61">https://doi.org/10.3847/1538-4357/ac8d61</a>.
+Zhang et al. 2022. <em>FastQSL: A Fast Computation Method for Quasi-Separatrix Layers</em>. <a href="https://doi.org/10.3847/1538-4357/ac8d61">https://doi.org/10.3847/1538-4357/ac8d61</a>.
 </div>
 <div id="ref-zhao2016" class="csl-entry" role="listitem">
-Zhao et al. 2016. <span>“HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPRINTS.”</span> <a href="https://doi.org/10.3847/0004-637X/823/1/62">https://doi.org/10.3847/0004-637X/823/1/62</a>.
+Zhao et al. 2016. <em>HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPRINTS</em>. <a href="https://doi.org/10.3847/0004-637X/823/1/62">https://doi.org/10.3847/0004-637X/823/1/62</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1981,13 +1998,14 @@ Zhao et al. 2016. <span>“HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPR
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -2007,7 +2025,8 @@ Zhao et al. 2016. <span>“HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPR
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2016,8 +2035,69 @@ Zhao et al. 2016. <span>“HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPR
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2031,6 +2111,7 @@ Zhao et al. 2016. <span>“HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPR
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2193,44 +2274,54 @@ Zhao et al. 2016. <span>“HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPR
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2328,6 +2419,9 @@ Zhao et al. 2016. <span>“HOOKED FLARE RIBBONS AND FLUX-ROPE-RELATED QSL FOOTPR
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

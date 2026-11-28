@@ -2,17 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.31">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Mingyu Jeon’s blog on solar physics, space weather, and machine learning.">
 
 <title>Mingyu Jeon’s Blog – Mingyu Jeon</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,14 +41,15 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dfb324f25d9b1687192fa8be62ac8f9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -91,12 +99,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W1ZRB9HZ0F"></script>
 
@@ -136,7 +138,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -153,21 +155,31 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Mingyu Jeon’s Blog – Mingyu Jeon">
+<meta property="og:description" content="Mingyu Jeon’s blog on solar physics, space weather, and machine learning.">
+<meta property="og:image" content="https://mgjeon.github.io/posts/CASA/thumbnail.png">
+<meta property="og:site_name" content="Mingyu Jeon">
+<meta property="og:image:height" content="403">
+<meta property="og:image:width" content="482">
+<meta name="twitter:title" content="Mingyu Jeon’s Blog – Mingyu Jeon">
+<meta name="twitter:description" content="Mingyu Jeon’s blog on solar physics, space weather, and machine learning.">
+<meta name="twitter:image" content="https://mgjeon.github.io/posts/CASA/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mgjeon.github.io/">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Mingyu Jeon</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -185,6 +197,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -193,7 +206,12 @@ window.Quarto = {
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page-left">
       <h1 class="title">Mingyu Jeon’s Blog</h1>
-                      </div>
+                  <div>
+        <div class="description">
+          Mingyu Jeon’s blog on solar physics, space weather, and machine learning.
+        </div>
+      </div>
+                </div>
   </div>
     
   
@@ -212,7 +230,7 @@ window.Quarto = {
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(20)</span></div><div class="category" data-category="YXN0cm9ub215">astronomy <span class="quarto-category-count">(3)</span></div><div class="category" data-category="ZGVlcCUyMGxlYXJuaW5n">deep learning <span class="quarto-category-count">(3)</span></div><div class="category" data-category="ZW5nbGlzaA==">english <span class="quarto-category-count">(18)</span></div><div class="category" data-category="anVsaWE=">julia <span class="quarto-category-count">(1)</span></div><div class="category" data-category="a29yZWFu">korean <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bWF0aA==">math <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cGh5c2ljcw==">physics <span class="quarto-category-count">(7)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(12)</span></div><div class="category" data-category="c29sYXIlMjBwaHlzaWNz">solar physics <span class="quarto-category-count">(5)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -224,15 +242,15 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="c29sYXIlMjBwaHlzaWNzJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1754406000000" data-listing-file-modified-sort="1754614432592" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="748">
-<div class="thumbnail"><a href="./posts/sunpy-paper-implementation/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="c29sYXIlMjBwaHlzaWNzJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1754438400000" data-listing-file-modified-sort="1795846904407" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="748">
+<div class="thumbnail"><a href="./posts/sunpy-paper-implementation/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\sunpy-paper-implementation\fspas-10-1076726-g001.jpg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/sunpy-paper-implementation/fspas-10-1076726-g001.jpg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/sunpy-paper-implementation/index.html" class="no-external">Reproducing Figure 1 of the 2023 SunPy Paper in 2025</a>
+<a href="./posts/sunpy-paper-implementation/index.html" class="no-external-icon">Reproducing Figure 1 of the 2023 SunPy Paper in 2025</a>
 </h3>
 <div class="listing-categories">
 
@@ -243,12 +261,14 @@ window.Quarto = {
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/sunpy-paper-implementation/index.html" class="no-external">
-The SunPy <span class="citation" data-cites="sunpy_community2020">(The SunPy Community et al. 2020)</span> is a community-developed, free, and open source Python package for solar data analysis <span class="citation" data-cites="2015CS 2020JOSS 2023FrASS">(Barnes et al. 2023; Mumford et al. 2020; T…</span>
-</a></div>
+<div class="listing-description">
+<a href="./posts/sunpy-paper-implementation/index.html" class="no-external-icon">
+<p>Reproduces Figure 1 of the 2023 SunPy paper (HMI magnetogram, EUV, and PFSS field lines) using sunkit-magex in place of pfsspy.</p>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/sunpy-paper-implementation/index.html" class="no-external">
+<a href="./posts/sunpy-paper-implementation/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 6, 2025
 </div>
@@ -258,15 +278,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="c29sYXIlMjBwaHlzaWNzJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1753974000000" data-listing-file-modified-sort="1754054676354" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="816">
-<div class="thumbnail"><a href="./posts/sharps_01/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="1" data-categories="c29sYXIlMjBwaHlzaWNzJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1754006400000" data-listing-file-modified-sort="1795846904278" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="816">
+<div class="thumbnail"><a href="./posts/sharps_01/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\sharps_01\index_files\figure-html\cell-13-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/sharps_01/index_files/figure-html/cell-13-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/sharps_01/index.html" class="no-external">SHARP Data Guide (1)</a>
+<a href="./posts/sharps_01/index.html" class="no-external-icon">SHARP Data Guide (1)</a>
 </h3>
 <div class="listing-categories">
 
@@ -277,12 +297,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/sharps_01/index.html" class="no-external">
-The Solar Dynamics Observatory <span class="citation" data-cites="Pesnell2012">(SDO, Pesnell et al. 2012)</span> / Helioseismic and Magnetic Imager <span class="citation" data-cites="Schou2012">(HMI, Schou et al. 2012)</span> have produced a wealth of data for the Sun…<span class="citation" data-cites="Bobra2014"></span>
-</a></div>
+<div class="listing-description">
+<a href="./posts/sharps_01/index.html" class="no-external-icon">
+<p>How to download SHARP CEA data from the JSOC with SunPy’s drms client, including SHARP versus CEA and NOAA active-region to HARP matching.</p>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/sharps_01/index.html" class="no-external">
+<a href="./posts/sharps_01/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 1, 2025
 </div>
@@ -292,15 +314,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="YXN0cm9ub215JTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1740236400000" data-listing-file-modified-sort="1754028672091" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2297">
-<div class="thumbnail"><a href="./posts/CASA/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="YXN0cm9ub215JTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1740268800000" data-listing-file-modified-sort="1795846903964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2297">
+<div class="thumbnail"><a href="./posts/CASA/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/CASA/thumbnail.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/CASA/index.html" class="no-external">Imaging of HD163296 Using ALMA Data</a>
+<a href="./posts/CASA/index.html" class="no-external-icon">Imaging of HD163296 Using ALMA Data</a>
 </h3>
 <div class="listing-categories">
 
@@ -311,12 +333,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/CASA/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/CASA/index.html" class="no-external-icon">
 This post is based on a project conducted during the “Radio Astronomy” lecture in 2024 by Professor Jongho Park at Kyung Hee University.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/CASA/index.html" class="no-external">
+<a href="./posts/CASA/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 23, 2025
 </div>
@@ -326,15 +350,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="cGh5c2ljcyUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1740150000000" data-listing-file-modified-sort="1754028424225" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="356">
-<div class="thumbnail"><a href="./posts/AG_wave/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="cGh5c2ljcyUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1740182400000" data-listing-file-modified-sort="1795846903961" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="356">
+<div class="thumbnail"><a href="./posts/AG_wave/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/AG_wave/thumbnail.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/AG_wave/index.html" class="no-external">Finding the Dispersion Relation of Acoustic-Gravity Waves Using SymPy</a>
+<a href="./posts/AG_wave/index.html" class="no-external-icon">Finding the Dispersion Relation of Acoustic-Gravity Waves Using SymPy</a>
 </h3>
 <div class="listing-categories">
 
@@ -345,12 +369,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/AG_wave/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/AG_wave/index.html" class="no-external-icon">
 This post is based on content from the “Topics in Magnetohydrodynamics” lecture in 2023 by Professor Tetsuya Magara at Kyung Hee University.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/AG_wave/index.html" class="no-external">
+<a href="./posts/AG_wave/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 22, 2025
 </div>
@@ -360,15 +386,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="cGh5c2ljcyUyQ2VuZ2xpc2g=" data-listing-date-sort="1732892400000" data-listing-file-modified-sort="1754028424578" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="416">
-<div class="thumbnail"><a href="./posts/pendulum/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="cGh5c2ljcyUyQ2VuZ2xpc2g=" data-listing-date-sort="1732924800000" data-listing-file-modified-sort="1795846904272" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="416">
+<div class="thumbnail"><a href="./posts/pendulum/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/pendulum/index.html" class="no-external">A collection of resources on pendulum</a>
+<a href="./posts/pendulum/index.html" class="no-external-icon">A collection of resources on pendulum</a>
 </h3>
 <div class="listing-categories">
 
@@ -377,12 +403,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/pendulum/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/pendulum/index.html" class="no-external-icon">
 This post contains a collection of resources on pendulum.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/pendulum/index.html" class="no-external">
+<a href="./posts/pendulum/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 30, 2024
 </div>
@@ -392,15 +420,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="ZGVlcCUyMGxlYXJuaW5nJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1725030000000" data-listing-file-modified-sort="1754028672201" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="255">
-<div class="thumbnail"><a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="ZGVlcCUyMGxlYXJuaW5nJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1725062400000" data-listing-file-modified-sort="1795846904277" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="255">
+<div class="thumbnail"><a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\semantic-segmentation-fcn-resnet50\index_files\figure-html\cell-9-output-2.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/semantic-segmentation-fcn-resnet50/index_files/figure-html/cell-9-output-2.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external">Semantic Segmentation in PyTorch Using an FCN with a ResNet-50 Backbone</a>
+<a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external-icon">Semantic Segmentation in PyTorch Using an FCN with a ResNet-50 Backbone</a>
 </h3>
 <div class="listing-categories">
 
@@ -411,12 +439,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external-icon">
 In this post, I perform binary semantic segmentation in PyTorch using a Fully Convolutional Network (FCN) with a ResNet-50 backbone. The model is pre-trained on a subset of…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external">
+<a href="./posts/semantic-segmentation-fcn-resnet50/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 31, 2024
 </div>
@@ -426,15 +456,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="cGh5c2ljcyUyQ2p1bGlhJTJDZW5nbGlzaA==" data-listing-date-sort="1724943600000" data-listing-file-modified-sort="1754028672106" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
-<div class="thumbnail"><a href="./posts/double-pendulum-julia/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="cGh5c2ljcyUyQ2p1bGlhJTJDZW5nbGlzaA==" data-listing-date-sort="1724976000000" data-listing-file-modified-sort="1795846903976" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
+<div class="thumbnail"><a href="./posts/double-pendulum-julia/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/double-pendulum-julia/thumbnail.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/double-pendulum-julia/index.html" class="no-external">The double pendulum problem in Julia</a>
+<a href="./posts/double-pendulum-julia/index.html" class="no-external-icon">The double pendulum problem in Julia</a>
 </h3>
 <div class="listing-categories">
 
@@ -445,12 +475,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/double-pendulum-julia/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/double-pendulum-julia/index.html" class="no-external-icon">
 This post is based on an example of Plots.jl.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/double-pendulum-julia/index.html" class="no-external">
+<a href="./posts/double-pendulum-julia/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 30, 2024
 </div>
@@ -460,15 +492,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="cGh5c2ljcyUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1724857200000" data-listing-file-modified-sort="1754028424253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
-<div class="thumbnail"><a href="./posts/double-pendulum-python/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="cGh5c2ljcyUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1724889600000" data-listing-file-modified-sort="1795846903976" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
+<div class="thumbnail"><a href="./posts/double-pendulum-python/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\double-pendulum-python\index_files\figure-html\cell-18-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/double-pendulum-python/index_files/figure-html/cell-18-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/double-pendulum-python/index.html" class="no-external">The double pendulum problem in Python</a>
+<a href="./posts/double-pendulum-python/index.html" class="no-external-icon">The double pendulum problem in Python</a>
 </h3>
 <div class="listing-categories">
 
@@ -479,12 +511,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/double-pendulum-python/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/double-pendulum-python/index.html" class="no-external-icon">
 This post is based on an example of matplotlib.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/double-pendulum-python/index.html" class="no-external">
+<a href="./posts/double-pendulum-python/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 29, 2024
 </div>
@@ -494,15 +528,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="c29sYXIlMjBwaHlzaWNzJTJDZW5nbGlzaA==" data-listing-date-sort="1711724400000" data-listing-file-modified-sort="1754028424578" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2137">
-<div class="thumbnail"><a href="./posts/low_lou_force_free/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="c29sYXIlMjBwaHlzaWNzJTJDZW5nbGlzaA==" data-listing-date-sort="1711756800000" data-listing-file-modified-sort="1795846904272" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2137">
+<div class="thumbnail"><a href="./posts/low_lou_force_free/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\low_lou_force_free\index_files\figure-html\cell-4-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/low_lou_force_free/index_files/figure-html/cell-4-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/low_lou_force_free/index.html" class="no-external">Low and Lou (1990) force free magnetic fields</a>
+<a href="./posts/low_lou_force_free/index.html" class="no-external-icon">Low and Lou (1990) force free magnetic fields</a>
 </h3>
 <div class="listing-categories">
 
@@ -511,12 +545,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/low_lou_force_free/index.html" class="no-external">
-Force free magnetic fields are defined as magnetic fields without Lorentz force
-</a></div>
+<div class="listing-description">
+<a href="./posts/low_lou_force_free/index.html" class="no-external-icon">
+<p>Calculates the axisymmetric force-free magnetic fields of Low and Lou (1990) by solving their nonlinear eigenvalue problem for P.</p>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/low_lou_force_free/index.html" class="no-external">
+<a href="./posts/low_lou_force_free/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 30, 2024
 </div>
@@ -526,15 +562,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="c29sYXIlMjBwaHlzaWNzJTJDZW5nbGlzaA==" data-listing-date-sort="1709910000000" data-listing-file-modified-sort="1754028424767" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3718">
-<div class="thumbnail"><a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="c29sYXIlMjBwaHlzaWNzJTJDZW5nbGlzaA==" data-listing-date-sort="1709942400000" data-listing-file-modified-sort="1795846904372" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3718">
+<div class="thumbnail"><a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\solar_eruptions_magnetic_fields\images\heliophysics_2024_decadal_whitepapers_1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/solar_eruptions_magnetic_fields/images/heliophysics_2024_decadal_whitepapers_1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external">Solar Eruptions &amp; Magnetic Fields</a>
+<a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external-icon">Solar Eruptions &amp; Magnetic Fields</a>
 </h3>
 <div class="listing-categories">
 
@@ -543,12 +579,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external-icon">
 This post is based on the presentation during the lab meeting on 2023-11-28.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external">
+<a href="./posts/solar_eruptions_magnetic_fields/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 9, 2024
 </div>
@@ -558,15 +596,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="cGh5c2ljcyUyQ2VuZ2xpc2g=" data-listing-date-sort="1703430000000" data-listing-file-modified-sort="1754028424240" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="557">
-<div class="thumbnail"><a href="./posts/baisc_GWs/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="cGh5c2ljcyUyQ2VuZ2xpc2g=" data-listing-date-sort="1703462400000" data-listing-file-modified-sort="1795846903966" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="557">
+<div class="thumbnail"><a href="./posts/baisc_GWs/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/baisc_GWs/index.html" class="no-external">The very, very basics of gravitational wave</a>
+<a href="./posts/baisc_GWs/index.html" class="no-external-icon">The very, very basics of gravitational wave</a>
 </h3>
 <div class="listing-categories">
 
@@ -575,12 +613,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/baisc_GWs/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/baisc_GWs/index.html" class="no-external-icon">
 This post is based on content from the “Relativistic Astrophysics” lecture in 2023 by Professor Gwangson Choe at Kyung Hee University.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/baisc_GWs/index.html" class="no-external">
+<a href="./posts/baisc_GWs/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 25, 2023
 </div>
@@ -590,15 +630,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="c29sYXIlMjBwaHlzaWNzJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1699714800000" data-listing-file-modified-sort="1754028424293" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="183">
-<div class="thumbnail"><a href="./posts/field-line-isee-nlfff/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="11" data-categories="c29sYXIlMjBwaHlzaWNzJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1699747200000" data-listing-file-modified-sort="1795846903998" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="183">
+<div class="thumbnail"><a href="./posts/field-line-isee-nlfff/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\field-line-isee-nlfff\thumbnail.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/field-line-isee-nlfff/thumbnail.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/field-line-isee-nlfff/index.html" class="no-external">Visualization of ISEE Nonlinear Force-Free Field of Solar Active Regions in Python</a>
+<a href="./posts/field-line-isee-nlfff/index.html" class="no-external-icon">Visualization of ISEE Nonlinear Force-Free Field of Solar Active Regions in Python</a>
 </h3>
 <div class="listing-categories">
 
@@ -609,12 +649,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/field-line-isee-nlfff/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/field-line-isee-nlfff/index.html" class="no-external-icon">
 The database contains the three-dimensional (3D) magnetic fields of solar active regions analyzed by Kusano et al.&nbsp;(2020). The 3D magnetic field are extrapolated by the…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/field-line-isee-nlfff/index.html" class="no-external">
+<a href="./posts/field-line-isee-nlfff/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 12, 2023
 </div>
@@ -624,15 +666,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="bWF0aCUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1699023600000" data-listing-file-modified-sort="1754028424253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="609">
-<div class="thumbnail"><a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-categories="bWF0aCUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1699056000000" data-listing-file-modified-sort="1795846903975" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="609">
+<div class="thumbnail"><a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\derivative-of-1d-scalar-function\index_files\figure-html\cell-3-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/derivative-of-1d-scalar-function/index_files/figure-html/cell-3-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external">Calculating Derivatives of a 1D Scalar Function in Python</a>
+<a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external-icon">Calculating Derivatives of a 1D Scalar Function in Python</a>
 </h3>
 <div class="listing-categories">
 
@@ -643,12 +685,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external-icon">
 There are four techniques to compute derivatives: hand-coded analytical derivative, finite differentiation, symbolic differentiation, and automatic differentiation <span class="citation" data-cites="margossian_review_2019">(Margossia…</span><span class="math inline"></span><span class="math inline"></span>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external">
+<a href="./posts/derivative-of-1d-scalar-function/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 4, 2023
 </div>
@@ -658,15 +702,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="YXN0cm9ub215JTJDZW5nbGlzaA==" data-listing-date-sort="1697900400000" data-listing-file-modified-sort="1754028561802" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2205">
-<div class="thumbnail"><a href="./posts/spherical-astronomy/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-categories="YXN0cm9ub215JTJDZW5nbGlzaA==" data-listing-date-sort="1697932800000" data-listing-file-modified-sort="1795846904374" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2205">
+<div class="thumbnail"><a href="./posts/spherical-astronomy/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\spherical-astronomy\celestial-sphere1.jpg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/spherical-astronomy/celestial-sphere1.jpg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/spherical-astronomy/index.html" class="no-external">Spherical Astronomy</a>
+<a href="./posts/spherical-astronomy/index.html" class="no-external-icon">Spherical Astronomy</a>
 </h3>
 <div class="listing-categories">
 
@@ -675,12 +719,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/spherical-astronomy/index.html" class="no-external">
-This post is based on the project report from the “Astronomical Observation” lecture in 2019 by Professor Soojong Park at Kyung Hee University.
-</a></div>
+<div class="listing-description">
+<a href="./posts/spherical-astronomy/index.html" class="no-external-icon">
+<p>Introduces the celestial sphere, diurnal and annual motion, solar and sidereal time, and horizontal and equatorial coordinate conversion.</p>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/spherical-astronomy/index.html" class="no-external">
+<a href="./posts/spherical-astronomy/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 22, 2023
 </div>
@@ -690,15 +736,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="YXN0cm9ub215JTJDa29yZWFu" data-listing-date-sort="1697814000000" data-listing-file-modified-sort="1754028424264" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1689">
-<div class="thumbnail"><a href="./posts/explain-words/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="14" data-categories="YXN0cm9ub215JTJDa29yZWFu" data-listing-date-sort="1697846400000" data-listing-file-modified-sort="1795846903978" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1689">
+<div class="thumbnail"><a href="./posts/explain-words/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\explain-words\earth-precession-rev.jpg"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/explain-words/earth-precession-rev.jpg"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/explain-words/index.html" class="no-external">천문용어 설명</a>
+<a href="./posts/explain-words/index.html" class="no-external-icon">천문용어 설명</a>
 </h3>
 <div class="listing-categories">
 
@@ -707,12 +753,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('a29yZWFu'); return false;">korean</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/explain-words/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/explain-words/index.html" class="no-external-icon">
 2019년 우주관측 수업 (경희대학교 박수종 교수)에서 2020 역서 <code>09. 천문상수와 자료</code> 설명용으로 작성한 글
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/explain-words/index.html" class="no-external">
+<a href="./posts/explain-words/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 21, 2023
 </div>
@@ -722,15 +770,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="bWF0aCUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1697727600000" data-listing-file-modified-sort="1754028424264" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="431">
-<div class="thumbnail"><a href="./posts/draw-1d-scalar-function/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-categories="bWF0aCUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1697760000000" data-listing-file-modified-sort="1795846903977" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="431">
+<div class="thumbnail"><a href="./posts/draw-1d-scalar-function/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\draw-1d-scalar-function\index_files\figure-html\fig-sympy-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/draw-1d-scalar-function/index_files/figure-html/fig-sympy-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/draw-1d-scalar-function/index.html" class="no-external">How to Draw 1D Scalar Functions in Python</a>
+<a href="./posts/draw-1d-scalar-function/index.html" class="no-external-icon">How to Draw 1D Scalar Functions in Python</a>
 </h3>
 <div class="listing-categories">
 
@@ -741,12 +789,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/draw-1d-scalar-function/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/draw-1d-scalar-function/index.html" class="no-external-icon">
 If you know the mathematical formula of a 1D scalar function <span class="math inline">y=f(x)</span>, then I believe the best tool for drawing 1D scalar functions is Desmos. However, you can also plot the…<span class="math inline"></span><span class="math inline"></span>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/draw-1d-scalar-function/index.html" class="no-external">
+<a href="./posts/draw-1d-scalar-function/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 20, 2023
 </div>
@@ -756,15 +806,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="cGh5c2ljcyUyQ2tvcmVhbg==" data-listing-date-sort="1697641200000" data-listing-file-modified-sort="1754028535660" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="772">
-<div class="thumbnail"><a href="./posts/conservation-law/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="16" data-categories="cGh5c2ljcyUyQ2tvcmVhbg==" data-listing-date-sort="1697673600000" data-listing-file-modified-sort="1795846903973" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="772">
+<div class="thumbnail"><a href="./posts/conservation-law/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/conservation-law/index.html" class="no-external">보존법칙</a>
+<a href="./posts/conservation-law/index.html" class="no-external-icon">보존법칙</a>
 </h3>
 <div class="listing-categories">
 
@@ -773,12 +823,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('a29yZWFu'); return false;">korean</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/conservation-law/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/conservation-law/index.html" class="no-external-icon">
 2018년에 물리학실험 (경희대학교 김선경 교수) 보고서용으로 작성한 글
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/conservation-law/index.html" class="no-external">
+<a href="./posts/conservation-law/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 19, 2023
 </div>
@@ -788,15 +840,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="cGh5c2ljcyUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1695567600000" data-listing-file-modified-sort="1754028424240" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="385">
-<div class="thumbnail"><a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="17" data-categories="cGh5c2ljcyUyQ3B5dGhvbiUyQ2VuZ2xpc2g=" data-listing-date-sort="1695600000000" data-listing-file-modified-sort="1795846903970" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="385">
+<div class="thumbnail"><a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\charged-particle-motion-in-dipole\index_files\figure-html\cell-4-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/charged-particle-motion-in-dipole/index_files/figure-html/cell-4-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external">Motion of Charged Particles in Magnetic Dipole Fields</a>
+<a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external-icon">Motion of Charged Particles in Magnetic Dipole Fields</a>
 </h3>
 <div class="listing-categories">
 
@@ -807,12 +859,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external">
-This post is based on the homework report from the “Solar-Terrestrial Physics” lecture in 2022 by Professor Dong-Hun Lee at Kyung Hee University.
-</a></div>
+<div class="listing-description">
+<a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external-icon">
+<p>Presents a dipole magnetic field and Newton’s equation for a charged particle, then integrates the motion numerically as a system of ODEs.</p>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external">
+<a href="./posts/charged-particle-motion-in-dipole/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 25, 2023
 </div>
@@ -822,15 +876,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="ZGVlcCUyMGxlYXJuaW5nJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1694271600000" data-listing-file-modified-sort="1754028424784" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="94">
-<div class="thumbnail"><a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external">
+<div class="quarto-post image-right" data-index="18" data-categories="ZGVlcCUyMGxlYXJuaW5nJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1694304000000" data-listing-file-modified-sort="1795846904384" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="94">
+<div class="thumbnail"><a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\stable-diffusion-inference\Stable_Diffusion_Inference_low_level_files\figure-html\cell-23-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level_files/figure-html/cell-23-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external">Stable Diffusion Inference with Diffusers (low-level)</a>
+<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external-icon">Stable Diffusion Inference with Diffusers (low-level)</a>
 </h3>
 <div class="listing-categories">
 
@@ -841,12 +895,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external-icon">
 Create an image using Diffusers library.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external">
+<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_low_level.html" class="no-external-icon">
 <div class="listing-date">
 Sep 10, 2023
 </div>
@@ -856,15 +912,15 @@ Mingyu Jeon
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="ZGVlcCUyMGxlYXJuaW5nJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1694185200000" data-listing-file-modified-sort="1754028672217" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="31">
-<div class="thumbnail"><a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external">
+<div class="quarto-post image-right" data-index="19" data-categories="ZGVlcCUyMGxlYXJuaW5nJTJDcHl0aG9uJTJDZW5nbGlzaA==" data-listing-date-sort="1694217600000" data-listing-file-modified-sort="1795846904379" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="31">
+<div class="thumbnail"><a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external-icon">
 
-<p class="card-img-top"><img src="posts\stable-diffusion-inference\Stable_Diffusion_Inference_high_level_files\figure-html\cell-9-output-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level_files/figure-html/cell-9-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external">Stable Diffusion Inference with Diffusers (high-level)</a>
+<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external-icon">Stable Diffusion Inference with Diffusers (high-level)</a>
 </h3>
 <div class="listing-categories">
 
@@ -875,12 +931,14 @@ Mingyu Jeon
 <div class="listing-category" onclick="window.quartoListingCategory('ZW5nbGlzaA=='); return false;">english</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external-icon">
 Create an image using Diffusers library.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external">
+<a href="./posts/stable-diffusion-inference/Stable_Diffusion_Inference_high_level.html" class="no-external-icon">
 <div class="listing-date">
 Sep 9, 2023
 </div>
@@ -944,13 +1002,14 @@ Mingyu Jeon
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -970,7 +1029,8 @@ Mingyu Jeon
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -979,8 +1039,69 @@ Mingyu Jeon
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -994,6 +1115,7 @@ Mingyu Jeon
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1156,44 +1278,54 @@ Mingyu Jeon
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1291,6 +1423,9 @@ Mingyu Jeon
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
