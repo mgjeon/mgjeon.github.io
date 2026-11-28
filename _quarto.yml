@@ -4,8 +4,11 @@ project:
 
 website:
   title: "Mingyu Jeon"
+  description: "Mingyu Jeon's blog on solar physics, space weather, and machine learning."
   site-url: "https://mgjeon.github.io"
   site-path: "/"
+  open-graph: true
+  twitter-card: true
   navbar:
     right:
       - about.qmd
@@ -21,5 +24,5 @@ format:
     theme: cosmo
     css: styles.css
     html-math-method: katex
-
+    canonical-url: true
 
